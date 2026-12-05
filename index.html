@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Functions to State: Rethinking App Development for AI Agents</title>
+<meta name="description" content="State-centric app development: developers define app state and the rules every change must satisfy, and AI agents construct the operations each request needs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From Functions to State: Rethinking App Development for AI Agents">
+<meta property="og:description" content="State-centric app development: developers define app state and the rules every change must satisfy, and AI agents construct the operations each request needs.">
+<meta property="og:url" content="https://snuhcs.github.io/state-centric/">
+<meta property="og:image" content="https://snuhcs.github.io/state-centric/static/images/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --ink: #1c1d21;
+    --muted: #5f6470;
+    --line: #e4e6eb;
+    --navy: #1f3864;
+    --blue: #3767ae;
+    --paper: #ffffff;
+    --tint: #f5f7fb;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 24px 72px; }
+  a { color: var(--blue); }
+
+  .hero { text-align: center; padding: 72px 0 36px; }
+  .kicker { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+  h1 { margin: 0 auto; max-width: 880px; font: 600 44px/1.15 var(--serif); letter-spacing: -.01em; color: var(--navy); }
+  .authors { margin: 28px 0 4px; font-size: 19px; }
+  .authors span + span::before { content: ""; display: inline-block; width: 22px; }
+  .affil { margin: 0; color: var(--muted); }
+  .links { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--navy);
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s, transform .15s; }
+  .btn:hover { background: var(--blue); transform: translateY(-1px); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .video { margin: 18px 0 0; }
+  .video video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #0d1220; border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(16, 28, 58, .18), 0 2px 6px rgba(16, 28, 58, .08); }
+  figcaption { margin-top: 14px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .video figcaption { text-align: left; }
+
+  section { padding-top: 56px; }
+  h2 { margin: 0 0 18px; font: 600 28px/1.2 var(--serif); color: var(--navy); }
+  h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 12px; border-radius: 2px; background: var(--blue); }
+  .abstract p { margin: 0; text-align: justify; hyphens: auto; }
+  .panel { background: var(--tint); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .panel img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+  ol.steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+  ol.steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; font-size: 15px; line-height: 1.55; }
+  ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 8px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; }
+  ol.steps b { color: var(--navy); }
+  .result { margin: 0 0 18px; font-size: 18px; }
+  .result strong { color: var(--navy); }
+
+  footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 720px) {
+    .hero { padding-top: 44px; }
+    h1 { font-size: 31px; }
+    .authors { font-size: 17px; }
+    ol.steps { grid-template-columns: 1fr; }
+    .panel { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="kicker">State-centric app development</p>
+    <h1>From Functions to State: Rethinking App Development for AI Agents</h1>
+    <p class="authors"><span>Hyunwoo Jung</span><span>Minkyu Shim</span><span>Youngki Lee</span></p>
+    <p class="affil">Seoul National University</p>
+    <nav class="links">
+      <a class="btn" href="https://github.com/chphch/state-centric-apps">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code
+      </a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 00.76.43l9-5.5a.5.5 0 000-.86l-9-5.5A.5.5 0 004 2.5z"/></svg>
+        Video
+      </a>
+    </nav>
+  </header>
+
+  <figure class="video" id="video">
+    <video controls playsinline preload="metadata" poster="static/images/poster.jpg">
+      <source src="static/videos/zotero-demo.mp4" type="video/mp4">
+      <a href="static/videos/zotero-demo.mp4">Download the video (MP4)</a>
+    </video>
+    <figcaption>A runtime agent reorganizes a Zotero library in a state-centric app, recorded in real time. The app is the Zotero app from our evaluation, built and served by our framework. The user asks the agent to split a dissertation chapter’s literature into subcollections by topic, to file the matching papers from To Read, and to tag the papers published before 2021. The agent reads the app’s Runtime catalog and writes SQL statements over the app state. An Access rule refuses its first transaction, which sets collection IDs that the app assigns itself; the agent reads the reason, corrects its statements, and the window shows the new state once the transaction commits.</figcaption>
+  </figure>
+
+  <section class="abstract" id="abstract">
+    <h2>Abstract</h2>
+    <p>Personal AI agents can construct the operations users’ requests need, yet apps decide what agents can do through interfaces developers define, such as MCP servers, Android AppFunctions, and iOS App Intents. Each of these functions implements one operation together with the rules that the operation must respect. An app’s functionality is therefore bound by the functions that its developers add. We propose <em>state-centric app development</em>, which separates an app’s guarantees from its functionality: developers define app state and the rules that every change to it must satisfy, and agents construct the operations that each request needs. From a natural-language state spec, in which the developer writes the state and its rules, our framework builds a state-centric app. The app holds the state, shows each user only the part that the user may see, and enforces the rules on every change, regardless of which operation makes it. In six open-source apps, when implemented with the same number of user stories as a release, taken in a random order, a state-centric app lets agents complete 2.3× as many user stories as that release’s API.</p>
+  </section>
+
+  <section id="overview">
+    <h2>From functions to state</h2>
+    <div class="panel">
+      <figure style="margin:0">
+        <img src="static/images/overview.png" width="2400" height="1686" alt="Two panels. (a) A function-centric app: the developer writes app code and function docs, and the agent reaches app state only through app functions. (b) A state-centric app: the developer writes a state spec and a minimal code library, the agent reads a Runtime catalog and reads and updates app state directly under the developer's rules.">
+        <figcaption>(a) In today’s function-centric apps, agents access app state through predefined functions exposed by developers. (b) In state-centric apps, agents can read and update app state directly under developer-defined rules.</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><b>Developers write a state spec.</b> In natural language, it states the app’s state and the rules that every change to it must satisfy.</li>
+      <li><b>Our framework builds the app.</b> It turns the state spec into the app’s tables, the checks that enforce its rules, and a Runtime catalog that agents read.</li>
+      <li><b>Agents construct each request’s operations.</b> They write SQL statements over the app state, and the app checks every transaction against the rules.</li>
+    </ol>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <p class="result">In six open-source apps, a state-centric app lets agents complete <strong>2.3×</strong> as many user stories as the release’s API, when it is implemented with the same number of user stories as that release, taken in a random order.</p>
+    <div class="panel">
+      <figure style="margin:0">
+        <img src="static/images/results.png" width="1929" height="449" alt="Bar chart of the percentage of user stories completed in six apps (Immich, ListenBrainz, wger, Tasks.org, Zotero, Joplin) by Function-centric, State-centric (original stories) and State-centric (random stories), with ticks for the stories each condition's app supports in principle.">
+        <figcaption>User story success on six open-source apps, one run per request. Bars show measured completion rates; ticks show the stories that each condition’s app supports in principle. Function-centric: the API agent uses the release’s API. State-centric: the agent uses an app extended from the app’s first release, with the stories the developers had added to the API up to that release (original stories) or with at most as many stories in a random order (random stories).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer>Seoul National University · <a href="https://github.com/chphch/state-centric-apps">Code on GitHub</a></footer>
+</main>
+</body>
+</html>
