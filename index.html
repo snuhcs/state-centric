@@ -109,7 +109,7 @@
 
   <section class="abstract" id="abstract">
     <h2>Abstract</h2>
-    <p>Personal AI agents can construct the operations users’ requests need, yet apps decide what agents can do through interfaces developers define, such as MCP servers, Android AppFunctions, and iOS App Intents. Each of these functions implements one operation together with the rules that the operation must respect. An app’s functionality is therefore bound by the functions that its developers add. We propose <em>state-centric app development</em>, which separates an app’s guarantees from its functionality: developers define app state and the rules that every change to it must satisfy, and agents construct the operations that each request needs. From a natural-language state spec, in which the developer writes the state and its rules, our framework builds a state-centric app. The app holds the state, shows each user only the part that the user may see, and enforces the rules on every change, regardless of which operation makes it. In six open-source apps, when implemented with the same number of user stories as a release, taken in a random order, a state-centric app lets agents complete 2.3× as many user stories as that release’s API.</p>
+    <p>Personal AI agents can construct the operations users’ requests need, yet apps decide what agents can do through interfaces developers define, such as MCP servers, Android AppFunctions, and iOS App Intents. Each of these functions implements one operation together with the rules that the operation must respect. An app’s functionality is therefore bound by the functions that its developers add. We propose <em>state-centric app development</em>, which separates an app’s guarantees from its functionality: developers define app state and the rules that every change to it must satisfy, and agents construct the operations that each request needs. From a natural-language state spec, in which the developer writes the state and its rules, our framework builds a state-centric app. The app holds the state, shows each user only the part that the user may see, and enforces the rules on every change, regardless of which operation makes it. In six open-source apps, when implemented with no more user stories than a release, taken in a random order, a state-centric app lets agents complete 2.3× as many user stories as that release’s API.</p>
   </section>
 
   <section id="overview">
@@ -129,7 +129,7 @@
 
   <section id="results">
     <h2>Results</h2>
-    <p class="result">In six open-source apps, a state-centric app lets agents complete <strong>2.3×</strong> as many user stories as the release’s API, when it is implemented with the same number of user stories as that release, taken in a random order.</p>
+    <p class="result">In six open-source apps, a state-centric app lets agents complete <strong>2.3×</strong> as many user stories as the release’s API, when it is implemented with no more user stories than that release, taken in a random order.</p>
     <div class="panel">
       <figure style="margin:0">
         <img src="static/images/results.png" width="1929" height="449" alt="Bar chart of the percentage of user stories completed in six apps (Immich, ListenBrainz, wger, Tasks.org, Zotero, Joplin) by Function-centric, State-centric (original stories) and State-centric (random stories), with ticks for the stories each condition's app supports in principle.">
