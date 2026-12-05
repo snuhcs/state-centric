@@ -40,6 +40,9 @@
     color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; transition: background .15s, transform .15s; }
   .btn:hover { background: var(--blue); transform: translateY(-1px); }
   .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .demo-note { max-width: 640px; margin: 16px auto 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .demo-note code { padding: 1px 7px; border-radius: 6px; background: var(--tint); border: 1px solid var(--line); color: var(--navy);
+    font: 600 14px "SF Mono", Menlo, Consolas, monospace; }
 
   .video { margin: 18px 0 0; }
   .video video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #0d1220; border-radius: 12px;
@@ -88,7 +91,12 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 00.76.43l9-5.5a.5.5 0 000-.86l-9-5.5A.5.5 0 004 2.5z"/></svg>
         Video
       </a>
+      <a class="btn" href="https://state-centric-demo.bingsucouple.com/">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9.5l.5 2h1.5a.5.5 0 010 1h-7a.5.5 0 010-1H6l.5-2H3a1 1 0 01-1-1V3zm1.5.5v5.5h9V3.5h-9z"/></svg>
+        Live demo
+      </a>
     </nav>
+    <p class="demo-note">The live demo asks for a password: <code>coral-summit-83</code>. Your requests go to an AI agent that works on a shared demo library and are logged, so please do not enter personal information.</p>
   </header>
 
   <figure class="video" id="video">
